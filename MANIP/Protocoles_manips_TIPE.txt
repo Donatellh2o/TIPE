@@ -1,0 +1,154 @@
+# Protocoles expérimentaux — TIPE "Comparaison de deux dispositifs de cuisson solaire"
+
+Ces protocoles correspondent aux quatre manips annoncées dans le formulaire de rentrée (sept/oct, nov/déc, janv/fév). Chaque protocole précise objectif, matériel, montage, procédure, variables à contrôler et exploitation des données, pour rester exploitable en séance et en compte-rendu.
+
+---
+
+## Protocole 1 — T(t) sous lampe rapprochée (accélération de la manip été)
+
+**Objectif.** Reproduire la mesure de température en fonction du temps pour les deux dispositifs (boîte, parabole), avec un flux incident plus élevé afin de réduire la durée d'expérience et d'atteindre le régime stationnaire en un temps compatible avec une séance.
+
+**Matériel**
+- Lampe halogène ou spot IR de puissance connue (indiquée par le fabricant), à défaut mesurée
+- Pyranomètre ou luxmètre (pour calibrer le flux reçu, à convertir en W/m² si luxmètre)
+- Dispositif boîte et dispositif parabole
+- Sondes de température (thermocouple type K ou capteur numérique type DS18B20), une par absorbeur + une pour l'ambiance
+- Système d'acquisition (Arduino + carte SD, ou multimètre + relevé manuel)
+- Support réglable en distance et pied gradué
+- Chronomètre
+
+**Montage**
+- Fixer la lampe sur un support permettant de régler précisément la distance lampe–dispositif.
+- Mesurer le flux surfacique reçu au niveau de l'absorbeur pour plusieurs distances (loi en 1/d² à vérifier expérimentalement), choisir la distance donnant un flux nettement supérieur à l'essai précédent (viser un flux proche de l'ensoleillement direct, ~800–1000 W/m², si le pyranomètre le permet).
+- Positionner boîte et parabole à la **même distance** de la lampe, l'une après l'autre (une seule lampe) ou sur deux montages identiques si deux lampes identiques sont disponibles.
+
+**Procédure**
+1. Mesurer et noter le flux incident (pyranomètre) et la température ambiante initiale.
+2. Placer le capteur de température dans l'absorbeur (fond de la boîte / foyer de la parabole), vérifier l'absence de contact direct avec une paroi métallique chaude qui fausserait la mesure.
+3. Démarrer l'acquisition à pas de temps fixe (ex. toutes les 10–30 s) dès l'allumage de la lampe.
+4. Poursuivre jusqu'à obtention d'un plateau thermique (variation < 0,5 °C sur 5 min) ou jusqu'à une durée maximale fixée à l'avance.
+5. Répéter l'essai pour l'autre dispositif dans les mêmes conditions (même distance, même heure, même ambiante si possible).
+
+**Variables à contrôler**
+- Distance lampe–dispositif (donc flux incident) : identique pour les deux dispositifs
+- Température ambiante et courants d'air (fermer portes/fenêtres, éviter ventilation)
+- Position et orientation du capteur de température
+
+**Précaution.** La lampe rapprochée chauffe fortement : prévoir un support isolé, ne pas toucher l'ampoule, éloigner tout matériau inflammable.
+
+**Exploitation**
+- Tracer T(t) pour les deux dispositifs.
+- Extraire la constante de temps thermique τ (temps pour atteindre 63 % de l'écart à l'équilibre) par ajustement d'une exponentielle T(t) = T_eq − (T_eq − T_0)·exp(−t/τ).
+- Calculer un rendement thermique instantané ou global : η = (m·c·ΔT) / (Φ·S·Δt), avec Φ le flux mesuré, S la surface d'ouverture du dispositif.
+- Comparer τ et η entre boîte et parabole.
+
+---
+
+## Protocole 2 — Résistance à une obstruction (passage nuageux simulé)
+
+**Objectif.** Quantifier la sensibilité de chaque dispositif à une occultation temporaire du rayonnement (modélisation d'un nuage), en mesurant la chute de température et le temps de retour à l'équilibre.
+
+**Matériel**
+- Écran opaque rigide de surface calibrée (carton noir mat, découpé à différentes tailles pour masquer 25 %, 50 %, 100 % de l'ouverture)
+- Dispositif en régime stationnaire (plateau atteint via protocole 1)
+- Sondes de température + acquisition
+- Chronomètre
+
+**Montage**
+- Attendre que le dispositif atteigne son plateau thermique sous flux constant (lampe ou soleil stable).
+- Prévoir un support pour interposer l'écran rapidement entre la source et l'ouverture du dispositif, sans déplacer le dispositif lui-même.
+
+**Procédure**
+1. Une fois le plateau atteint, noter T_plateau.
+2. À un instant t₀, interposer l'écran pendant une durée Δt fixée (tester plusieurs valeurs : 1 min, 5 min, 10 min).
+3. Retirer l'écran à t₀+Δt et poursuivre l'acquisition jusqu'au retour à un régime stationnaire (nouveau plateau ou retour à T_plateau).
+4. Répéter pour plusieurs taux d'obstruction (25 %, 50 %, 100 % de la surface d'ouverture) à Δt fixé.
+5. Répéter l'ensemble pour les deux dispositifs, dans les mêmes conditions de flux initial.
+
+**Variables à contrôler**
+- Flux incident avant obstruction (identique entre essais)
+- Durée et taux d'obstruction (variables étudiées, une seule à la fois)
+- Vitesse d'interposition de l'écran (rapide et reproductible)
+
+**Exploitation**
+- Tracer T(t) autour de l'obstruction pour chaque essai.
+- Mesurer l'amplitude de chute ΔT_chute et la pente de refroidissement dT/dt pendant l'obstruction.
+- Mesurer le temps de récupération t_r (retour à 95 % de T_plateau après retrait de l'écran).
+- Comparer boîte et parabole : la parabole (concentration directe, pas d'inertie) devrait chuter plus vite ; la boîte (effet de serre, inertie de l'air confiné) devrait amortir davantage.
+- Relier ces résultats à la constante de temps τ mesurée au protocole 1 (une inertie thermique plus grande ⇒ τ plus grand ⇒ meilleure résistance à l'obstruction).
+
+---
+
+## Protocole 3 — Efficacité des systèmes de régulation (pierres, eau) sous obstruction
+
+**Objectif.** Évaluer si l'ajout d'un stockage thermique (masse de pierres ou réservoir d'eau) réduit l'impact d'une obstruction sur la température utile, par rapport au dispositif nu.
+
+**Matériel**
+- Dispositif boîte en deux configurations : (a) sans stockage (référence), (b) avec stockage — pierres calibrées de masse connue m₁, ou eau de masse connue m₂ dans un récipient noir placé dans l'absorbeur
+- Balance pour peser le matériau de stockage
+- Sondes de température : une dans l'air/l'absorbeur, une dans le matériau de stockage
+- Écran d'obstruction calibré (protocole 2)
+- Chronomètre
+
+**Montage**
+- Configuration (a) : dispositif boîte standard.
+- Configuration (b) : ajouter le matériau de stockage à masse fixée, sonde de température au contact du matériau.
+- Conditions de flux identiques aux deux configurations (même distance lampe ou mêmes conditions d'ensoleillement).
+
+**Procédure**
+1. Amener chaque configuration au régime stationnaire.
+2. Appliquer le protocole d'obstruction (Δt fixé, ex. 10 min, taux d'obstruction 100 %) identique aux deux configurations.
+3. Mesurer T(t) pendant et après l'obstruction pour l'air/l'absorbeur et pour le matériau de stockage.
+4. Répéter en faisant varier la masse de stockage (ex. m₁, 2·m₁) pour évaluer l'effet de la quantité de matériau.
+
+**Variables à contrôler**
+- Flux incident et durée d'obstruction : identiques entre les deux configurations
+- Masse et nature du matériau de stockage (variable étudiée)
+- Position du capteur (toujours au même endroit relatif)
+
+**Exploitation**
+- Comparer ΔT_chute et t_r entre configuration avec et sans stockage.
+- Calculer la capacité thermique du stockage C = m·c (c : capacité thermique massique de l'eau ou de la roche utilisée) et relier à l'amortissement observé.
+- Établir une relation entre C et le gain de stabilité (par exemple, réduction en % de ΔT_chute par unité de C ajoutée).
+- Discuter le compromis rendement global / stabilité : un stockage plus massif ralentit aussi la montée en température initiale (à mesurer en complément si le temps le permet).
+
+---
+
+## Protocole 4 — Suivi solaire (mécanique et électrique)
+
+**Objectif.** Comparer un suivi passif (mécanique, à ressort/eau) et un suivi actif (électrique, asservi par capteurs de lumière) en termes de précision d'alignement, consommation et autonomie.
+
+### 4a. Suivi mécanique (ressort/eau)
+
+**Matériel** : réservoir d'eau avec orifice calibré, mécanisme à ressort et bascule, structure orientable pour la parabole, chronomètre, rapporteur ou capteur d'angle.
+
+**Procédure**
+1. Étalonner le débit d'écoulement du réservoir (volume évacué par unité de temps) en fonction du niveau d'eau.
+2. Relier le mécanisme de bascule à la rotation de la parabole ; mesurer l'angle de rotation en fonction du volume d'eau écoulé.
+3. Comparer la vitesse angulaire obtenue à la vitesse apparente du Soleil (15°/h) et ajuster l'orifice pour s'en rapprocher.
+4. Mesurer l'autonomie totale du système (durée de suivi avant remplissage nécessaire) et l'écart angulaire cumulé en fin de course.
+
+### 4b. Suivi électrique (LDR + moteur)
+
+**Matériel** : photorésistances (LDR) montées en paire différentielle (Est/Ouest) avec cache central, microcontrôleur (Arduino), moteur pas à pas ou servomoteur, structure orientable, multimètre/ampèremètre pour la consommation.
+
+**Procédure**
+1. Câbler les LDR en pont diviseur, calibrer la réponse en fonction de l'éclairement (comparer aux mesures du pyranomètre/luxmètre).
+2. Programmer une boucle de correction : si le signal Est > Ouest (ou inverse), commander le moteur dans le sens qui égalise les deux signaux (algorithme de recherche de zéro de la différence).
+3. Fixer un seuil de tolérance pour éviter les oscillations (hystérésis).
+4. Mesurer l'écart angulaire entre l'axe du dispositif et la direction réelle du Soleil à intervalles réguliers (comparaison avec une visée manuelle ou un capteur d'angle).
+5. Mesurer la consommation électrique du moteur sur une durée de suivi donnée (courant × tension × temps de fonctionnement effectif du moteur, pas du contrôleur).
+
+**Variables à contrôler (pour les deux systèmes)**
+- Conditions d'ensoleillement (idéalement ciel dégagé, ou lampe mobile simulant la trajectoire solaire à vitesse connue pour un test accéléré en intérieur)
+- Durée totale du test (identique pour comparer l'autonomie)
+
+**Exploitation**
+- Comparer précision (écart angulaire moyen et maximal), autonomie, et énergie consommée entre les deux systèmes.
+- Relier la précision de suivi au gain de flux collecté par la parabole (flux ∝ cos(écart angulaire) en première approximation) et donc au gain de rendement thermique par rapport à une position fixe (mesurable en combinant avec le protocole 1).
+
+---
+
+## Remarque
+
+La mesure des résistances thermiques des matériaux isolants (signalée en échec) n'est pas reprise ici puisqu'elle n'apparaît pas dans les manips planifiées de la rentrée ; si vous souhaitez un protocole de reprise (méthode probable : mesure du flux conductif en régime stationnaire, plaque chaude gardée ou méthode du fluxmètre), demandez-le séparément.

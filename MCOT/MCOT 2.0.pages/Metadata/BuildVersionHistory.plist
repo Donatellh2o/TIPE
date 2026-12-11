@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<string>Template: Blank (release/iwork/15.0)</string>
+	<string>M15.1.1-7044.0.273-2</string>
+	<string>G-r1510-15A344</string>
+	<string>G-r1520-15B75</string>
+	<string>G-r1530-15C102</string>
+	<string>G-r1530-1EB3269</string>
+	<string>G-r1540-15D119</string>
+	<string>G-r1540-15D120</string>
+	<string>M15.4-7051.0.79-2</string>
+	<string>M16.0-7052.0.68-2</string>
+</array>
+</plist>

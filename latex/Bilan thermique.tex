@@ -1,0 +1,73 @@
+\documentclass[a4paper, 11pt]{article}
+\usepackage{layout}
+\usepackage{amsmath}
+\usepackage{siunitx}
+
+\oddsidemargin = 0pt
+\textwidth = 450pt
+
+\begin{document}
+
+\begin{center}
+Coefficient d’échange conducto-convectif de la plaque de verre :  \\
+$h_{verre} = \SI{100}{W.m^{-2}.K^{-1}}$ (ODG) \\~\\
+Puissance solaire à Aix-en-Provence : \\
+$P_{sol}^{Aix} = \SI{1663}{W.m^{-2}}$
+\end{center}
+
+\begin{equation*}
+\begin{aligned}
+&V_{boite} = \SI{3.04e-3}{m^3} \\ 
+&V_{eau} = \SI{50e-5}{m^3} \\ 
+\\
+&\rho_{air} = \SI{1.204}{kg.m^{-3}} \\
+&\rho_{eau} = \SI{1e3}{kg.m^{-3}} \\ 
+\\
+&c_{air} = \SI{1.004e3}{J.K^{-1}.kg^{-1}} \\ 
+&c_{eau} = \SI{4.18e3}{J.K^{-1}.kg^{-1}} \\
+&c_{verre} = \SI{1.030e3}{J.K^{-1}.kg^{-1}} \\ 
+&c_{fer} = \SI{0.449}{J.K^{-1}.kg^{-1}} \\ 
+\\
+&m_{becher} = \SI{50e-3}{kg} \\ 
+&m_{fer} = \SI{48.48e-3}{kg} \\
+&m_{eau} = \SI{18.61e-3}{kg} \\
+\\
+&S = \SI{2.25e-2}{m^2} \\
+\end{aligned}
+\end{equation*}
+
+\begin{align*}
+C &= m_{air} c_{air} + m_{eau} c_{eau} + m_{fer}c_{fer} + C_{becher} \\
+&= V_{boite}\rho_{air}c_{air} + m_{eau}c_{eau} + m_{fer}c_{fer} + m_{becher}c_{verre} \\
+&= 3.67 + 19.2 + 0.22 + 51.5 \\
+C&= \boxed{ \SI{74.4}{J.K^{-1}}}
+\end{align*}
+
+\begin{align*}
+&\tau = \frac C {hS} \\
+\tau &= \boxed{ \SI{245}{s}} \\
+\end{align*}
+
+\begin{align*}
+\frac P {hS} &= \frac{P_{sol}^{Aix} S}{hS} \\
+&= \frac {P_{sol}^{Aix}}h \\
+\frac P {hS} &= \boxed{\SI{16.63}{K}}
+\end{align*}
+
+\begin{align*}
+&mc\frac{dT}{dt} = P_{recue} - \frac{hs}{mc}(T-T_{amb})  \qquad \text{Loi phénoménologique de Newton}\\
+&\frac{dT}{dt} + \frac T \tau = \frac {T_{amb} + \frac P {hS}} \tau \qquad \text{avec} \quad\tau = \frac{mc}{hs} \\
+&T(t) = T_{eq} + (T_0 - T_{eq})e^{-\frac t \tau} \qquad \text{avec} \quad T_{eq} = T_{amb} + \frac P {hS} \\
+&e^{-\frac t \tau} = \frac {T(t) - T_{eq}}{T_0-T_{eq}} \\
+&-\frac t \tau = ln \left( \frac {T(t) - T_{eq}}{T_0-T_{eq}} \right) \\
+&\frac t \tau = ln \left( \frac{T_0-T_{eq}}{T(t)-T_{eq})} \right) \\
+& f(t) = at \quad \text{ avec } a = \frac 1 \tau \text{ et } f(t) = ln \left( \frac{T_0-T_{eq}}{T(t)-T_{eq})} \right)
+\end{align*}
+
+D'après l'expérience de fin d'année : $\tau_{\text{boîte}}=\SI{26.86}{s}$
+\begin{align*}
+&\tau = \frac C {hS} \\
+&h = \frac C {\tau S} 
+\end{align*}
+
+\end{document}
